@@ -1,0 +1,45 @@
+version: '3.8'
+services:
+  support:
+    build: .
+    ports:
+      - "8085:8085"
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/support
+      - NATS_URL=nats://nats:4222
+      - RUST_LOG=debug
+      - PORT=8085
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - support-network
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=support
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - support-network
+
+  nats:
+    image: nats:2.10-alpine
+    command: ["--js"]
+    networks:
+      - support-network
+
+volumes:
+  postgres_data:
+
+networks:
+  support-network:
+    driver: bridge

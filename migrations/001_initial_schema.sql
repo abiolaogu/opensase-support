@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS tickets (id UUID PRIMARY KEY, ticket_number VARCHAR(50) UNIQUE NOT NULL, subject VARCHAR(255) NOT NULL, description TEXT NOT NULL, customer_email VARCHAR(255) NOT NULL, customer_name VARCHAR(100), priority VARCHAR(20) DEFAULT 'medium', status VARCHAR(50) DEFAULT 'open', category VARCHAR(100), assignee_id UUID, created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW(), resolved_at TIMESTAMPTZ);
+CREATE TABLE IF NOT EXISTS ticket_comments (id UUID PRIMARY KEY, ticket_id UUID NOT NULL REFERENCES tickets(id) ON DELETE CASCADE, author_type VARCHAR(20) NOT NULL, author_id UUID, author_email VARCHAR(255) NOT NULL, content TEXT NOT NULL, is_internal BOOLEAN DEFAULT FALSE, created_at TIMESTAMPTZ DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS kb_categories (id UUID PRIMARY KEY, name VARCHAR(100) NOT NULL, slug VARCHAR(100) UNIQUE NOT NULL, description TEXT, created_at TIMESTAMPTZ DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS kb_articles (id UUID PRIMARY KEY, title VARCHAR(255) NOT NULL, slug VARCHAR(255) UNIQUE NOT NULL, content TEXT NOT NULL, category_id UUID REFERENCES kb_categories(id), status VARCHAR(50) DEFAULT 'draft', view_count INTEGER DEFAULT 0, created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW());
+CREATE INDEX idx_tickets_status ON tickets(status);
+CREATE INDEX idx_tickets_customer ON tickets(customer_email);
+CREATE INDEX idx_comments_ticket ON ticket_comments(ticket_id);

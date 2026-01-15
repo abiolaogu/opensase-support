@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS tickets (id UUID PRIMARY KEY, ticket_number VARCHAR(50) UNIQUE NOT NULL, subject VARCHAR(255) NOT NULL, description TEXT NOT NULL, customer_email VARCHAR(255) NOT NULL, customer_name VARCHAR(255), priority VARCHAR(50) DEFAULT 'medium', status VARCHAR(50) DEFAULT 'open', category VARCHAR(100), assignee_id UUID, created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW(), resolved_at TIMESTAMPTZ);
+CREATE TABLE IF NOT EXISTS ticket_comments (id UUID PRIMARY KEY, ticket_id UUID NOT NULL REFERENCES tickets(id), author_type VARCHAR(50) NOT NULL, author_id UUID, author_email VARCHAR(255) NOT NULL, content TEXT NOT NULL, is_internal BOOLEAN DEFAULT FALSE, created_at TIMESTAMPTZ DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS kb_articles (id UUID PRIMARY KEY, title VARCHAR(255) NOT NULL, slug VARCHAR(255) UNIQUE NOT NULL, content TEXT NOT NULL, category_id UUID, status VARCHAR(50) DEFAULT 'draft', view_count INTEGER DEFAULT 0, created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW());
+CREATE INDEX idx_tickets_status ON tickets(status);
+CREATE INDEX idx_tickets_customer ON tickets(customer_email);
