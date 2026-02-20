@@ -1,0 +1,11 @@
+tenant: billyronks
+namespace: extract-support
+topics:
+  - name: persistent://billyronks/extract-support/command
+    partitions: 6
+  - name: persistent://billyronks/extract-support/event
+    partitions: 6
+  - name: persistent://billyronks/extract-support/audit
+    partitions: 6
+  - name: persistent://billyronks/global/observability
+    partitions: 6
