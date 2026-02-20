@@ -1,0 +1,11 @@
+pulsar:
+  broker_url: pulsar://pulsar-broker.pulsar.svc.cluster.local:6650
+  http_url: http://pulsar-broker.pulsar.svc.cluster.local:8080
+  tenant: billyronks
+  namespace: extract-support
+  producers:
+    - topic: persistent://billyronks/extract-support/command
+    - topic: persistent://billyronks/extract-support/event
+  consumers:
+    - topic: persistent://billyronks/extract-support/audit
+      subscription: extract-support-svc-sub
